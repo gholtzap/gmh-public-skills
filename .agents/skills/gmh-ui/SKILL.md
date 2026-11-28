@@ -13,10 +13,10 @@ Use the user's approved examples and corrections to guide related screens. Prese
 
 ## Exercise design judgment
 
-Identify the user's immediate task, the main content, the next meaningful action, and the state they need to understand. Use these facts to decide what deserves attention.
+Identify the user's immediate task, the main content, the next meaningful action, and the state they need to understand. Before composing the screen, establish what its key concepts and numbers mean, how they affect the user, and which product rules are verified. Existing UI and data fields describe the implementation; their presence alone does not justify displaying or emphasizing them. Resolve material uncertainty from the product's behavior and contracts before presenting it as fact.
 
 - Give each screen a clear visual leader: the puzzle, document, result, resource, or problem the user came to work on. Make surrounding navigation, branding, instructions, and metadata proportionate to their usefulness.
-- Express importance through placement, spacing, contrast, and type. Reserve strong emphasis for meaningful content and primary actions. Give assistance and secondary actions quieter treatment. Separate actions that abandon work, reveal answers, or carry a consequence.
+- Choose prominence according to what users need to decide or do, rather than the available data or a familiar dashboard pattern. Express importance through placement, spacing, contrast, and type. Reserve strong emphasis for meaningful content and primary actions. Give assistance and secondary actions quieter treatment. Separate actions that abandon work, reveal answers, or carry a consequence.
 - Make related views feel like one product. Share navigation, terminology, controls, and state conventions. Adapt the working area to each task while preserving the product's character.
 - Keep progress, feedback, and actions close to the content they describe. Align related edges. Make the relationship between an action and its outcome easy to follow.
 - Design the rhythm of interaction. Give users enough time to understand feedback and inspect results. Choose automatic progression, explicit continuation, and interruption behavior according to the task.
@@ -29,8 +29,9 @@ Use restraint to clarify importance. Preserve useful personality, imagery, color
 - For a utility, open on the work itself. Do not add a homepage, dashboard, onboarding, or sign-in step before the main action unless the task or access requirements need it. Presentation and marketing pages have a different purpose; follow that purpose when requested.
 - Treat “remove every single piece of unnecessary UI or text” as a change to what the screen contains, not just its spacing or font sizes. Remove repeated headings, promotional copy, sample content, summary cards, navigation, and secondary controls that do not help the current task. Do not replace removed clutter with smaller decorative clutter.
 - Make each visible element earn its place: does it help the user act, understand important state, avoid an error, or recover? “It might be useful” or “it makes the screen look complete” is not enough.
-- Require only the information needed to complete the action. Reveal optional detail through a specific, lightweight control when wanted. Do not make the user dismiss or fill in optional features to proceed.
+- Keep information needed to decide or act visible at the point of use. Put brief optional explanations near the relevant item through accessible help; use a separate page for guidance that needs sustained reading, navigation, or examples. Choose the depth according to the task, rather than making every explanation permanent or hiding essential facts in tooltips. Do not make the user dismiss or fill in optional features to proceed.
 - Preserve useful hierarchy and context. A short section label or quiet divider can make a sparse screen easier to scan. Remove redundant explanation, not the information that makes controls understandable.
+- Before adding copy to qualify or defend a confusing design, reconsider the concept, label, grouping, or interaction. Try deletion or a clearer design first; retain explanations that users need to make an informed choice.
 - Name the action, target, result, and consequence where that information affects a decision. Let surrounding context do its share; do not repeat an obvious instruction beside a self-explanatory control.
 - Make every visible control do what its label says. Remove controls and links that do not work.
 
@@ -63,13 +64,13 @@ For example, an event poll can begin with an event title and Create, then show t
 Inspect the rendered workflow from entry through its outcome. Review hierarchy, spatial relationships, interaction timing, and the truthfulness of every relevant state label.
 
 - Support the same tasks on mobile and desktop. Test the main task from start to finish and each visible control on mobile and desktop, checking for clipped text, hidden actions, and lost context.
-- Use realistic content: long names, dense datasets, narrow screens, and relevant unsuccessful outcomes. Verify that focus, drafts, context, and recovery survive the user's actual sequence of actions.
+- Use realistic content: long names, dense datasets, narrow screens, and relevant unsuccessful outcomes. Sample data must reflect verified product behavior; do not invent plans, allowances, charges, or guarantees to fill a mock. Identify synthetic values in the review evidence and keep unresolved product decisions explicit. Verify that focus, drafts, context, and recovery survive the user's actual sequence of actions.
 - Complete the workflow with a keyboard. Check that controls are reachable and operable, focus remains visible, and focus returns to a useful place after a dialog closes.
 - Check that controls and form fields have accessible names that describe their purpose. Associate field labels with their inputs.
 - Check touch controls on mobile. Make their targets large enough and spaced so users can select them without activating nearby controls.
 - Increase text size and browser zoom. Check that text remains readable and controls, labels, and actions remain usable without clipping or overlap.
 
-Editorial review is required before completion or publication.
+Editorial review is required before completion or publication. Read the screen without relying on the designer's explanation: what does it appear to promise, what can the user do next, and what avoidable questions does it create? Fix misleading implications and unnecessary concepts before polishing their wording. Judge completion by how clearly users can understand and complete the task; visual polish and passing checks alone are insufficient.
 
 Inspect every affected state in the rendered interface on mobile and desktop, including feedback, results, dialogs, and recovery.
 
