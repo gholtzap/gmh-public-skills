@@ -5,7 +5,7 @@ description: Write or revise pull request titles and descriptions from the curre
 
 # Write PR titles and descriptions
 
-Explain the change to a reader who has not used this part of the product. The description must make sense without a separate explanation in chat.
+Explain the change to a reader who has not used this part of the product. The description must make sense without a separate explanation in chat. Assume the reader has not read the code, issue, conversation, or earlier PRs.
 
 ## Choose the requested output
 
@@ -38,7 +38,11 @@ For a title-only request, stop here. Use the following guidance when writing a d
 
 Lead with the problem or goal and the resulting behavior. For a fix, explain the affected action and what changes. For a feature, explain what someone can now do. For refactoring or infrastructure work, explain the maintenance or operational benefit and any behavior changes. Describe the result before implementation details. Explain a cause only when it helps the reader understand the change or assess a decision.
 
-Use terms the reader can understand without knowing the code. Say "the colours you chose" before introducing an internal name such as "palette B". Explain a product term when it is needed to follow the action.
+Use terms the reader can understand without knowing the code. Say "the colours you chose" before introducing an internal name such as "palette B". Explain a product term when it is needed to follow the action. Introduce the affected behavior before naming the fix or dependency. Avoid openings such as "the reported issue" and unexplained app names; use the relevant situation instead, such as "a dialog opens over an SVG map."
+
+Connect the sentences: each should develop something the reader now understands from the previous one. A list of individually correct statements about a bug, dependency, and tests is not a coherent explanation. Describe the situation, what goes wrong, and what changes without forcing a fixed paragraph format.
+
+Identify the actual kind of failure. Distinguish a missed defect, an incorrect warning on valid behavior, and a check that could not finish. Do not describe a false-warning fix as new detection of bad code.
 
 Keep concrete details that help the reader picture the result. A light mint background with teal buttons is more useful than an unexplained letter. Describe the failure at the useful level: "switches to another unrelated theme" is enough when the exact wrong colours do not affect the explanation. Keep exact values when they define the bug.
 
@@ -59,17 +63,35 @@ For new functionality, state what someone can now do. Give a concrete example wh
 - A small fix can take one to three sentences. A moderate change can use a few short paragraphs and one revealing example. A larger change can use flat bullets for distinct behavior changes. This is a reasoning sequence, not a fixed template.
 - Use a direct conversational voice, plain words, contractions, and specific verbs. Casual fragments or first person are fine when natural. Do not force lowercase or typos.
 - Do not add `Testing`, `Test plan`, or `Rollout/revert plan` sections by default, including the same boilerplate under another name. Add them only when the user or a repository instruction requires them; an optional template is not a requirement.
-- Include one short validation statement when it materially helps the reviewer assess the change. Leave out routine test logs, commands, viewport sizes, and verification links unless requested, required, or necessary to understand that evidence. Perform required checks and keep detailed records separately. State material limitations briefly.
+- Omit routine test counts, passing-test statements, CI summaries, commands, and verification inventories unless requested or required. Perform the checks and keep their records separately. Use evidence that explains the product change, such as an observed before/after result or a relevant measurement. State material limitations briefly.
 - For stacked work, link actual prerequisites or follow-ups and state the stack position. Leave out routine deploy and revert instructions, generic scope disclaimers, repeated conclusions, and edge-case inventories. Keep an edge case only if it defines behavior a reviewer needs to understand.
 
 ## Use evidence that shows the result
 
-Choose the smallest useful evidence that supports the claim. A concise input and before/after example may explain the change; claims about actual execution need captured results. A generated or intercepted message proves its content, not delivery or rendering. Do not add weak evidence merely to fill a section.
+Match the evidence to the change: use before-and-after screenshots for visible UI changes, exact relevant log or output excerpts for changes to diagnostics, and a short video walkthrough when the sequence of actions or timing matters. Include the evidence when it helps the reader understand the problem and improvement; do not wait to be asked. Keep it focused and briefly explain what to notice.
 
-When creating or revising screenshots, videos, or their captions, use [PR visual evidence](../pr-visual-evidence/SKILL.md) if available. The evidence must show the same behavior described in the PR. If that skill is unavailable, keep captions understandable on their own and inspect the finished media before attaching it.
+Choose the smallest useful evidence that supports the claim. A concise input and before/after example may explain the change; claims about actual execution need captured results. A generated or intercepted message proves its content, not delivery or rendering. Do not add weak evidence merely to fill a section. Verify a shortened code example before calling it a reproducer; otherwise label it as an explanatory excerpt. A plausible snippet is not proof that the old version exhibits the problem.
+
+When creating or revising screenshots, videos, or their captions, use [PR visual evidence](../pr-visual-evidence/SKILL.md) if available. The evidence must show the same behavior described in the PR. Explain whether an image shows broken UI, valid UI incorrectly flagged, or a changed checker result. If the page looks identical before and after, use one relevant screenshot with the actual changed output rather than two identical images that suggest a visual fix. If that skill is unavailable, keep captions understandable on their own and inspect the finished media before attaching it.
 
 Keep required review-app data separate from the explanation. Preserve the parser's expected fields and code fence. If the format supports it, put this machine data in a collapsed section with a clear label. Do not remove it just because it is not useful prose, and do not use it as a substitute for an explanation.
 
 Use multiple examples only when they explain distinct cases. Label them clearly for the reader; no fixed numbering or heading format is required.
+
+## Check the description as an unfamiliar reader
+
+Before returning or saving a description, read it without relying on the conversation or source code. Revise it until the reader can explain the affected situation, the precise problem, and the improvement. Check that the sentences form one explanation, names and terms have enough context, and any code or image supports the stated result. Do not add this checklist to the PR body.
+
+Use this rejected and approved pair to check technical explanations. It is an example of the writing decision, not a template for every PR.
+
+**Rejected:**
+
+> The reported native Help dialog over an SVG map has readable text, but Lintapple reports its contrast as unmeasured. Pin the published Axe 4.14.1 release, which fixes this case.
+
+This starts in the middle of an incident and then switches to an implementation instruction. The reader has not been told what situation matters or what the warning means. An unexplained app name and a list of passing tests would not supply that context.
+
+**Approved:**
+
+> Lintapple can ask for manual contrast review on readable text when a dialog with a solid background opens over an SVG map. This updates Axe, the accessibility checker Lintapple uses, to 4.14.1 so it can measure the text correctly. In the affected example, the text now passes with a **14.37:1** contrast ratio. The page’s appearance does not change.
 
 Return only the requested title, description, or clearly separated pair. Do not add a separate account of how you wrote it.
