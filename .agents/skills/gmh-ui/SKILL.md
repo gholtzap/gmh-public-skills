@@ -22,12 +22,14 @@ Identify the user's immediate task, the main content, the next meaningful action
 - Design the rhythm of interaction. Give users enough time to understand feedback and inspect results. Choose automatic progression, explicit continuation, and interruption behavior according to the task.
 - Make result language exact. Base success labels on the actual outcome. Distinguish successful completion, incomplete work, assistance, skipping, and failure where they affect the task. Show the evidence or review needed to understand the outcome and choose the next action.
 
-Use restraint to clarify importance. Preserve useful personality, imagery, color, and expressive interaction.
+Use restraint to clarify importance while preserving the product's character. For a substantial visual redesign, establish an art direction suited to the experience before composing screens. A game's personality should come through its playable objects, artwork, feedback, and pacing. Colorful buttons alone do not establish an art direction.
+
+When the user names an interactive reference, inspect its relevant interaction before claiming to reproduce its feel. Identify what makes it effective and adapt those principles to the product. Disclose access limits.
 
 ## Remove friction before styling
 
 - For a utility, open on the work itself. Do not add a homepage, dashboard, onboarding, or sign-in step before the main action unless the task or access requirements need it. Presentation and marketing pages have a different purpose; follow that purpose when requested.
-- Treat “remove every single piece of unnecessary UI or text” as a change to what the screen contains, not just its spacing or font sizes. Remove repeated headings, promotional copy, sample content, summary cards, navigation, and secondary controls that do not help the current task. Do not replace removed clutter with smaller decorative clutter.
+- Before styling, review what the screen contains. Consider removing, combining, or relocating elements that make the task harder to understand. Two fields need separate purposes the user understands; separate internal storage or model instructions do not establish that need. Simplify the structure before polishing its labels and spacing.
 - Make each visible element earn its place: does it help the user act, understand important state, avoid an error, or recover? “It might be useful” or “it makes the screen look complete” is not enough.
 - Keep information needed to decide or act visible at the point of use. Put brief optional explanations near the relevant item through accessible help; use a separate page for guidance that needs sustained reading, navigation, or examples. Choose the depth according to the task, rather than making every explanation permanent or hiding essential facts in tooltips. Do not make the user dismiss or fill in optional features to proceed.
 - Preserve useful hierarchy and context. A short section label or quiet divider can make a sparse screen easier to scan. Remove redundant explanation, not the information that makes controls understandable.
@@ -40,6 +42,7 @@ For example, an event poll can begin with an event title and Create, then show t
 ## Components and layout
 
 - Inspect the existing routes, components, state, and data before adding UI. Reuse a matching component or improve a shared UI part when that makes the current task simpler.
+- When establishing or extending a design system, consolidate shared decisions and give components clear owners. Keep shared colors, spacing, type, and motion in the existing system; keep component-specific geometry with its component. Do not convert every existing constant into a token or preserve competing definitions merely to avoid changing them.
 - Prefer the project's existing components and installed libraries. Consult external libraries only when a required component is missing; read [component sources](references/component-sources.md) only then. Check that any selected component supports the required behavior, accessibility, and visual rules.
 - Use a 4px spacing grid. Use 8px between related items, 16px between groups, and 24px between main sections. Align related text and controls to shared edges; adjust only when content needs more room.
 
@@ -67,7 +70,7 @@ Inspect the rendered workflow from entry through its outcome. Review hierarchy, 
 - Use realistic content: long names, dense datasets, narrow screens, and relevant unsuccessful outcomes. Sample data must reflect verified product behavior; do not invent plans, allowances, charges, or guarantees to fill a mock. Identify synthetic values in the review evidence and keep unresolved product decisions explicit. Verify that focus, drafts, context, and recovery survive the user's actual sequence of actions.
 - Complete the workflow with a keyboard. Check that controls are reachable and operable, focus remains visible, and focus returns to a useful place after a dialog closes.
 - Check that controls and form fields have accessible names that describe their purpose. Associate field labels with their inputs.
-- Check touch controls on mobile. Make their targets large enough and spaced so users can select them without activating nearby controls.
+- Exercise touch controls using touch input. Make their targets large enough and spaced so users can select them without activating nearby controls. For gesture controls, check taps, drags, flicks, direction changes, cancellation, and recovery from bounds where relevant. Mouse dragging in a narrow browser establishes mouse behavior, not touch behavior. Distinguish browser touch emulation from physical-device verification.
 - Increase text size and browser zoom. Check that text remains readable and controls, labels, and actions remain usable without clipping or overlap.
 
 Editorial review is required before completion or publication. Read the screen without relying on the designer's explanation: what does it appear to promise, what can the user do next, and what avoidable questions does it create? Fix misleading implications and unnecessary concepts before polishing their wording. Judge completion by how clearly users can understand and complete the task; visual polish and passing checks alone are insufficient.
