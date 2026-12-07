@@ -29,14 +29,15 @@ Explain the change to a reader who has not used this part of the product. The de
 - Write one title of at most 12 words.
 - Lead with a specific action and object. Prefer the main user-visible outcome or dominant change over implementation details. For unrelated edits, title the most important change.
 - Use plain English and remove filler. Avoid vague titles such as "Updates" or "Misc changes".
-- Match obvious repository title style; otherwise use concise title case.
+- Use sentence case.
+- Name the behavior, not the code. Leave out identifiers, field names, HTTP methods, status codes, routes, and symbols such as `>`. Write "Stop archived agents from being scheduled again after an edit", not "Prevent archived scheduled agents from writing phantom nextRunAt".
 - Avoid quotes, trailing punctuation, ticket prefixes, and conventional-commit prefixes unless the user asks for them or the repository requires them.
 
 For a title-only request, stop here. Use the following guidance when writing a description.
 
 ## Explain the problem and result
 
-Lead with the problem or goal and the resulting behavior. For a fix, explain the affected action and what changes. For a feature, explain what someone can now do. For refactoring or infrastructure work, explain the maintenance or operational benefit and any behavior changes. Describe the result before implementation details. Explain a cause only when it helps the reader understand the change or assess a decision.
+Lead with the problem or goal and the resulting behavior. Open with something a user or operator sees or does, never with a function, file, or table name. For a fix, explain the affected action and what changes. For a feature, explain what someone can now do. For refactoring or infrastructure work, explain the maintenance or operational benefit and any behavior changes. Describe the result before implementation details. Explain a cause only when it helps the reader understand the change or assess a decision.
 
 Use terms the reader can understand without knowing the code. Say "the colours you chose" before introducing an internal name such as "palette B". Explain a product term when it is needed to follow the action. Introduce the affected behavior before naming the fix or dependency. Avoid openings such as "the reported issue" and unexplained app names; use the relevant situation instead, such as "a dialog opens over an SVG map."
 
@@ -56,14 +57,17 @@ Use this approved example as a model for plain language, not as a fixed template
 >
 > **After the fix:** the previews keep your light mint background and teal buttons.
 
+Put each change to an API response, a default, or stored data on its own line that starts with **Behavior change:**, and say who must adapt. Never leave one inside verification notes or at the end of a list, where a reviewer will miss it.
+
 For new functionality, state what someone can now do. Give a concrete example when it helps. Introduce terms such as normalization or reconciliation only after the reader understands the problem. Mention older API behavior, a migration, a flag default, or a dependency only when it explains an important decision.
 
 ## Keep the shape small
 
 - A small fix can take one to three sentences. A moderate change can use a few short paragraphs and one revealing example. A larger change can use flat bullets for distinct behavior changes. This is a reasoning sequence, not a fixed template.
 - Use a direct conversational voice, plain words, contractions, and specific verbs. Casual fragments or first person are fine when natural. Do not force lowercase or typos.
+- This skill overrides any default PR layout from your tools, including `## Summary` with `## Test plan`. Don't use headings such as `Summary`, `Change`, `What changed`, `Other changes`, or `Verification`; write a short explanation instead.
 - Do not add `Testing`, `Test plan`, or `Rollout/revert plan` sections by default, including the same boilerplate under another name. Add them only when the user or a repository instruction requires them; an optional template is not a requirement.
-- Omit routine test counts, passing-test statements, CI summaries, commands, and verification inventories unless requested or required. Perform the checks and keep their records separately. Use evidence that explains the product change, such as an observed before/after result or a relevant measurement. State material limitations briefly.
+- Omit routine test counts, passing-test statements, CI summaries, commands, and verification inventories unless requested or required. Don't mention tests that fail for reasons unrelated to the change; if a reviewer needs that, put it in a PR comment. Perform the checks and keep their records separately. Use evidence that explains the product change, such as an observed before/after result or a relevant measurement. State material limitations briefly.
 - For stacked work, link actual prerequisites or follow-ups and state the stack position. Leave out routine deploy and revert instructions, generic scope disclaimers, repeated conclusions, and edge-case inventories. Keep an edge case only if it defines behavior a reviewer needs to understand.
 
 ## Use evidence that shows the result
