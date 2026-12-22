@@ -72,7 +72,17 @@ For new functionality, state what someone can now do. Give a concrete example wh
 
 ## Use evidence that shows the result
 
-Match the evidence to the change: use before-and-after screenshots for visible UI changes, exact relevant log or output excerpts for changes to diagnostics, and a short video walkthrough when the sequence of actions or timing matters. Include the evidence when it helps the reader understand the problem and improvement; do not wait to be asked. Keep it focused and briefly explain what to notice.
+For every PR, decide before you save the description whether another medium would help the reader understand the change better than text alone. Do not wait to be asked. Use any medium the PR can show, and match it to the change:
+
+- a screenshot when the reader must see the problem or result, or a before-and-after pair for a visible UI change
+- a short recording when the sequence of actions, motion, or timing matters
+- a diagram when the change is about a flow, states, or how parts connect
+- a table or chart when measurements are easier to compare side by side
+- an exact log or output excerpt for changes to diagnostics
+
+This list is not a limit. Use another medium when it explains the change better.
+
+Add media only when it belongs there. If the text already gives the reader the full picture, leave it out. For example, a PR that starts reporting stretched photos needs a screenshot of a stretched photo, because the reader has to see the distortion. A PR that stops the same mistake from being reported twice does not need one. Keep the media focused and briefly explain what to notice.
 
 Choose the smallest useful evidence that supports the claim. A concise input and before/after example may explain the change; claims about actual execution need captured results. A generated or intercepted message proves its content, not delivery or rendering. Do not add weak evidence merely to fill a section. Verify a shortened code example before calling it a reproducer; otherwise label it as an explanatory excerpt. A plausible snippet is not proof that the old version exhibits the problem.
 
